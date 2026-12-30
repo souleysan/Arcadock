@@ -37,3 +37,7 @@ arcadock/
 
 
 ## Ressources
+
+|Liens de ressources | Description de contenu |
+|-|-|
+| [Ressource](https://hub.docker.com/_/nginx), [Ressource](https://www.stephane-robert.info/docs/conteneurs/images-conteneurs/ecrire-dockerfile/#workdir--fixer-le-r%C3%A9pertoire-de-travail) | Édition d'un Dockerfile pour mon image Nginx, selon le modèle de la documentation officielle (dockerhub), ainsi que le build + lancement de mon image (), qui inclus une page de test pour le moment |
