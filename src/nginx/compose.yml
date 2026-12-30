@@ -1,0 +1,15 @@
+---
+networks:
+  myNetwork:
+    name: myNetwork
+
+services:
+  myNginx_Dockerfile:
+    image: test_nginx:0.0.0
+    volumes:
+      - ./site/:/usr/share/nginx/html
+    container_name: myNginx_Dockerfile_container
+    networks:
+      myNetwork:
+    ports:
+      - 8090:80
