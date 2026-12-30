@@ -37,7 +37,6 @@ public class DevineMot {
         DevineMot jeu = new DevineMot();
         jeu.setMot(jeu.choisirMot());
         
-        System.out.print("Le mot secret : " + jeu.getMot() + "\n\n");
         jeu.inviteDEntree(0);
 
         while (!jeu.compare(jeu.getMot(), jeu.scan.next())) {
