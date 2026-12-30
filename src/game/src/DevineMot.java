@@ -1,22 +1,22 @@
 package src;
 
 import java.util.Scanner;
-public class Main {
+public class DevineMot {
 
     private final static String[] mots = { "abeille", "projet", "Arcadok" };
     private static String mot;
     Scanner scan = new Scanner(System.in);
     
     public String choisirMot() {
-        return Main.mots[(int) (Math.random() * Main.mots.length)];
+        return DevineMot.mots[(int) (Math.random() * DevineMot.mots.length)];
     }
 
     public void setMot(String mot) {
-        this.mot = mot;
+        DevineMot.mot = mot;
     }
 
     public String getMot() {
-        return this.mot;
+        return DevineMot.mot;
     }
 
     public boolean compare(String mot, String reponse) {
@@ -34,7 +34,7 @@ public class Main {
     }
 
     public static void main(String[] args) {
-        Main jeu = new Main();
+        DevineMot jeu = new DevineMot();
         jeu.setMot(jeu.choisirMot());
         
         System.out.print("Le mot secret : " + jeu.getMot() + "\n\n");
