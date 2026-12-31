@@ -29,6 +29,7 @@ public class DevineMot {
             case 1 -> System.out.print("Veuillez entrer votre mot : ");
             case 2 -> System.out.println("Dommage ! Réessaye pour tenter de trouver le mot");
             case 3 -> System.out.println("Félicitations ! Tu as découvert le mot");
+            case 4 -> System.out.println("\n\nAucune saisie disponible... Fin du jeu");
             default -> throw new AssertionError();
         }
     }
@@ -38,11 +39,17 @@ public class DevineMot {
         jeu.setMot(jeu.choisirMot());
         
         jeu.inviteDEntree(0);
+        jeu.inviteDEntree(1);
 
-        while (!jeu.compare(jeu.getMot(), jeu.scan.next())) {
+        while (true) {
+            if (!jeu.scan.hasNext()) {
+                jeu.inviteDEntree(4);
+                return;
+            }
+            if (jeu.compare(jeu.getMot(), jeu.scan.next())) {
+                break;
+            }
             jeu.inviteDEntree(2);
         }
-
-        jeu.inviteDEntree(3);
     }
 }
