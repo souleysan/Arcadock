@@ -1,13 +1,10 @@
-FROM openjdk:29-ea-oraclelinux9
-COPY ./src/ ./src/
-RUN javac -d ./out/ ./src/DevineMot.java
+FROM eclipse-temurin:21-jdk-alpine AS build
+WORKDIR /src
+COPY . .
+RUN javac -encoding UTF-8 -d /out $(find . -name "*.java")
 
-# Elements de correction
-RUN useradd --system --no-create-home user_devinemot
-USER user_devinemot
-# Elements de correction
-
-CMD ["java", "-cp", "out", "src.DevineMot"]
-
-# docker build -t image:tag .
-# docker run -ti --rm -d conteneur:tag
+FROM eclipse-temurin:21-jre-alpine
+RUN apk add --no-cache ttyd
+COPY --from=build /out /app
+EXPOSE 7681
+CMD ["ttyd", "-W", "java", "-cp", "/app", "src.DevineMot"]
