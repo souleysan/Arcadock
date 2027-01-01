@@ -1,0 +1,12 @@
+networks:
+  myNetwork:
+    external: true
+
+services:
+  DevineMot:
+    image: ttydj:0.0.0
+    container_name: DevineMot_container
+    networks:
+      myNetwork:
+    ports:
+      - 8091:7681
