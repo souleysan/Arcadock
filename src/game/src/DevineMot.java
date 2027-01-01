@@ -47,6 +47,7 @@ public class DevineMot {
                 return;
             }
             if (jeu.compare(jeu.getMot(), jeu.scan.next())) {
+                jeu.inviteDEntree(3);
                 break;
             }
             jeu.inviteDEntree(2);
